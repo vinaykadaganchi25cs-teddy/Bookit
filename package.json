@@ -1,0 +1,12 @@
+{
+  "name": "bookit-civic-sdg11",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Bengaluru Community Hall Booking and Management System (SDG 11)",
+  "scripts": {
+    "start": "npm --prefix client start",
+    "dev": "npm --prefix client start",
+    "build": "npm --prefix client run build",
+    "test": "npm --prefix client test"
+  }
+}
