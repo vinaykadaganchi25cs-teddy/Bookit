@@ -5,8 +5,11 @@
   "description": "Bengaluru Community Hall Booking and Management System (SDG 11)",
   "scripts": {
     "start": "npm --prefix client start",
+    "setup": "npm --prefix client ci && npm --prefix server ci",
+    "verify": "npm --prefix client run lint && npm test && npm run build && npm --prefix client run e2e && npm --prefix server run integration && npm --prefix server run browser",
     "dev": "npm --prefix client start",
     "build": "npm --prefix client run build",
-    "test": "npm --prefix client test"
-  }
+    "test": "npm --prefix client test && npm --prefix server test"
+  },
+  "license": "GPL-3.0-only"
 }

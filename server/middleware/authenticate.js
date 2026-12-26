@@ -1,41 +1,22 @@
 const jwt = require("jsonwebtoken");
 const User = require("../model/userSchema");
 
-const Authenticate = async (req, res, next) => {
+module.exports = async function authenticate(req, res, next) {
+  const match = /^Bearer +([^\s]+)$/i.exec(req.headers.authorization || "");
+  if (!match) return res.sendStatus(401);
+
+  const token = match[1];
   try {
-    // const token = req.cookies.jwtoken;
-    // const token = req.headers["authorization"];
-    const bearerHeader = req.headers["authorization"];
-    // console.log("bearerHeader:", bearerHeader);
+    const claims = jwt.verify(token, process.env.SECRET_KEY, { algorithms: ["HS256"] });
+    if (typeof claims._id !== "string") return res.sendStatus(401);
 
-    const bearer = bearerHeader.split(" ");
-    const token = bearer[1];
-    // console.log("auth called");
-
-    // const token = req.sessionstotage.jwtoken;
-    // const token = window.sessionStorage.getItem('jwtoken');
-    // console.log(token);
-    const verifyTokens = jwt.verify(token, process.env.SECRET_KEY);
-    // console.log(verifyTokens);
-    const rootUser = await User.findOne({
-      _id: verifyTokens._id,
-      "tokens.token": token,
-    });
-
-    // console.log(rootUser);
-    if (!rootUser) {
-      throw new Error("user not found");}
-      
-      req.token = token;
-
-      req.rootUser = rootUser;
-      req.userID = rootUser._id;
-      next();
-    
-  } catch (error) {
-    res.status(401).send("unauthorized:No token provided");
-    // console.log(error);
+    const user = await User.findOne({ _id: claims._id, "tokens.token": token });
+    if (!user) return res.sendStatus(401);
+    req.token = token;
+    req.rootUser = user;
+    req.userID = user._id;
+  } catch {
+    return res.sendStatus(401);
   }
+  next();
 };
-
-module.exports = Authenticate;

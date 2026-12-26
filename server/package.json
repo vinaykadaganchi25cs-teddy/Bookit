@@ -4,21 +4,29 @@
   "description": "",
   "main": "app.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node --test",
     "build": "npm install",
-    "start": "node app.js"
+    "start": "node app.js",
+    "portal": "node civic/start.mjs",
+    "integration": "node --test integration/portal.mjs",
+    "browser": "node --test integration/browser.mjs"
   },
   "author": "",
-  "license": "ISC",
+  "license": "GPL-3.0-only",
   "dependencies": {
     "bcryptjs": "^2.4.3",
     "cookie-parser": "^1.0.0",
     "cors": "^2.8.5",
     "dotenv": "^16.0.3",
     "express": "^4.21.0",
+    "express-rate-limit": "^8.7.6",
+    "google-auth-library": "^11.4.1",
     "jsonwebtoken": "^9.0.0",
-    "moongose": "^1.0.0",
-    "nodemailer": "^6.9.1",
-    "nodemon": "^3.1.7"
+    "mongoose": "^9.13.6",
+    "nodemailer": "^11.2.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "mongodb-memory-server-core": "^12.1.0"
   }
 }

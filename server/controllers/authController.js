@@ -83,14 +83,14 @@ const register = async (req, res,next) => {
        else {
         let user
         if (userType === "admin") {
-           user = new User({ name, email, phone, userType,adminKey,institution:"null",department:"null", password, cpassword });
+           user = new User({ name, email, phone, userType,institution:"null",department:"null", password, cpassword });
 
         }else if (userType === "director") {
           user = new User({ name, email, phone, userType:"faculty",institution,department:"null", password, cpassword });
 
        }else{
         
-           user = new User({ name, email, phone, userType,institution,department,adminKey:"null" ,password, cpassword });
+           user = new User({ name, email, phone, userType,institution,department,password, cpassword });
         }
         // console.log(user);
         // Perform additional validation or data processing here

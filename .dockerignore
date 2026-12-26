@@ -1,0 +1,8 @@
+**/node_modules
+**/.env*
+**/build
+**/coverage
+**/test-results
+.git
+screenshots
+*.pptx

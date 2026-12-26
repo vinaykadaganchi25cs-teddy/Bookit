@@ -80,14 +80,22 @@ const userSchema = new mongoose.Schema({
   
 });
 
-// yaha per password hashing ker rahe hai
+// Also applies when a booking response contains a populated user.
+userSchema.set("toJSON", {
+  transform(_doc, user) {
+    for (const field of ["password", "cpassword", "adminKey", "tokens", "verifyToken"]) {
+      delete user[field];
+    }
+    return user;
+  },
+});
 
-userSchema.pre("save", async function (next) {
+
+userSchema.pre("save", async function () {
   if (this.isModified("password")) {
     this.password = await bcrypt.hash(this.password, 12);
     this.cpassword = await bcrypt.hash(this.password, 12);
   }
-  next();
 });
 
 // generating jwt token

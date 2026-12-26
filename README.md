@@ -1,95 +1,64 @@
 # Book It
 
-Book It is an online platform for booking halls for various events. This app allows users to view a list of available halls, book a hall for a specific date and time, and submit their booking requests for approval. Admin users can manage hall listings, approve or reject booking requests, and view booking details.
-<!---
-## Screenshot
-<img  height="350" src="screenshots/BookIt (1).png"  />
-<img  height="350" src="screenshots/BookIt (2).png"  />
-<img  height="350" src="screenshots/BookIt (3).png"  />
-<img  height="350" src="screenshots/BookIt (4).png"  />
-<img  height="350" src="screenshots/BookIt (5).png"  />
-<img  height="350" src="screenshots/BookIt (6).png"  />
-<img  height="350" src="screenshots/BookIt (7).png"  />
--->
+Book It is a React application for finding and booking community halls and theatre seats in Bengaluru. Try a booking as a customer, then switch to the admin portal in the same browser to see how requests and maintenance affect availability.
 
-## Features
+![Bengaluru hall finder with PIN code and distance filters](screenshots/halls.png)
 
-- Search and filter available halls by location, capacity
-- Book a hall for a specific date and time
-- Submit booking requests to admin for approval
-- Admin dashboard for managing hall listings and booking requests
-- real-time availability updates using a calendar feature
+## Run the demo
 
-## Technologies Used
+Use Node.js 24 or 26 and npm. From a terminal, run
 
-- React: A popular JavaScript library for building user interfaces
-- Node.js: A server-side JavaScript runtime environment
-- Express: A web application framework for Node.js
-- MongoDB: A NoSQL database for storing data
-- Mongoose: An Object Data Modeling (ODM) library for MongoDB
-- Axios: A promise-based HTTP client for making API requests
-- react-router-dom: A routing library for handling navigation in a React app
-- Tailwind CSS: A utility-first CSS framework for styling the app
+```sh
+git clone https://github.com/vinaykadaganchi25cs-teddy/Bookit.git
+cd Bookit
+npm --prefix client ci
+npm start
+```
 
-## Usage
+Open [the sign-in page](http://localhost:3000/login). The [landing page](http://localhost:3000/) includes a scroll-driven introduction. The demo loads sample data locally and needs no MongoDB instance, API keys or email account.
 
-### Users
-- Search for available halls by entering the location and date of the event.
-- View the list of available halls and their details, including hall name, location, capacity.
-- Book a hall by selecting the desired hall and filling out the booking form.
-- View the status of their booking request and receive notifications when the request is approved or rejected.
-- View real-time availability updates using a calendar feature.
-### Admin
-- Approve or reject booking requests from users by logging in to the admin dashboard.
-- View the list of pending booking requests and their details, including the user's name, email, and booking details.
-- Create new halls by entering the hall name, location, capacity.
+| Portal | Example email | Demo code | Try this |
+| --- | --- | --- | --- |
+| Customer | guest@example.com | demo | Search near 560011, inspect a hall and check the calendar. |
+| Admin | admin@bookit-civic.in | BookIt@2026 | Review requests, edit venues and schedule maintenance. |
 
+**Use fictional details only.** Both sign-in options are simulations. Checkout is simulated in both modes. The QR contains a demo reference. Never enter real payment details.
 
+## Explore the booking rules
 
-## Environment Variables
+- Search community halls by distance and compare layouts. Two half-day bookings can meet at the same time boundary.
+- Select a theatre showtime and seats. The same seat can be booked for a different show.
+- Check a venue on the calendar. Maintenance includes both the start and end dates.
+- Review competing requests in the admin portal. Check the result under My Bookings after returning to the customer portal.
 
-### Client
+![Hall availability calendar with booking and maintenance information](screenshots/calendar.png)
 
+In demo mode the browser stores the session, venues, bookings and maintenance in local storage. Reloading preserves changes. Separate browsers do not synchronize. Use a fresh browser profile for a clean demo.
 
-| Variable Name | Example |Description |
-|-------------------------------|:----------------:|:----------------------------------------------------------------------|
-| `REACT_APP_ADMIN_SIGN_UP`| `true`| To Enable Admin Sign Up `true` for `On` and `false` for `Off`|
-| `REACT_APP_HOD_FEATURE`| `false` | To Enable HOD Feature `true` for `On` and `false` for `Off` |
-| `REACT_APP_SERVER_URL`                  | `https://bookit********.com`             | Enter Server Url for API request                                     |
-| `REACT_APP_MASTER_ADMIN_EMAIL` | `master**min@gmail.com`       | Email of the Admin who has access to edit and delete all halls |
+## Try shared booking
 
-### Server
+For a private multi-user pilot, follow the [MongoDB and sign-in guide](server/README.md). Shared mode uses an Express API, email codes or Google sign-in, and a server-side check before each approval. It starts with the sample venues and an empty calendar. Demo bookings stay in your browser.
 
-| Variable Name                       | Example | Description                                                               |
-|-------------------------------|:----------------:|:----------------------------------------------------------------------|
-|`DATABASE`|`mongodb+srv://******:*******@********.*******.mongodb.net/*****?retryWrites=true&w=majority`|Enter MongoDB connection Url |
-|`PORT`|`9002`|Server PORT|
-|`SECRET_KEY`|`<Secret Key>`|MongoDB Key|
-|`ADMIN_KEY`|`<Admin Key>`|Any word that is required whtn signup as Admin|
-|`ADMIN_EMAIL`|`ad**n@gmail.com`|Email of Admin|
-|`SENDER_EMAIL`|`ad**n@gmail.com`|Email from which verificaion and forgot link will be sent|
-|`SENDER_PASSWORD`|`******`|Password of Email from which verificaion and forgot link will be sent|
-|`CLIENT_URL`|`https://bookit********.com`|	Enter Client Url for API request|
-|`REACT_APP_HOD_FEATURE`|`false`|To Enable HOD Feature `true` for `On` and `false` for|
-| `REACT_APP_MASTER_ADMIN_EMAIL` | `master**min@gmail.com`       | Email of the Admin who has access to edit and delete all halls |
+For a containerized demo with Docker Compose, run `docker compose --profile demo up --build` and open [localhost:3000](http://localhost:3000). Run only one demo server on that port at a time.
 
-## Contributing
+## Development
 
-Contributions are welcome! If you would like to contribute to this project, please follow these steps:
+From the repository root, after installing the client, run
 
-1. Fork the repository.
-2. Create a new branch for your feature or bug fix.
-3. Make your changes and commit them.
-4. Push your changes to your forked repository.
-5. Submit a pull request with a detailed description of your changes.
+```sh
+npm --prefix server ci
+npm test
+npm run build
+```
 
-## Star History
+The unit tests run without a database. See [verification instructions](CONTRIBUTING.md) for the browser and MongoDB suites. The production build goes to `client/build/`. A static host must serve `index.html` for client routes such as `/calendar`.
 
-[![Star History Chart](https://api.star-history.com/svg?repos=siddharth9300/BookIt&type=Date)](https://www.star-history.com/#siddharth9300/BookIt&Date)
+Explore the [client guide](client/README.md), [API and architecture](docs/API.md), [pilot roadmap](docs/PILOT.md) and [changelog](CHANGELOG.md).
 
-## Authors
+## Contributing and security
 
-- [@siddharth9300](https://www.github.com/siddharth9300)
+Read [CONTRIBUTING.md](CONTRIBUTING.md) for the review checklist and [SECURITY.md](SECURITY.md) for private reporting and deployment limits.
 
-## License
-[GNU GENERAL PUBLIC LICENSE](LICENSE)
+## Credits and license
+
+The original README credits [@siddharth9300](https://github.com/siddharth9300). This repository retains the [GNU General Public License v3](LICENSE). Third-party names and logos belong to their respective owners.

@@ -1,45 +1,30 @@
+require("dotenv").config();
 const express = require("express");
-const mongoose = require("mongoose");
-const dotenv = require("dotenv");
-const cors = require("cors")
-// const connectDB = require("./DB/conn");
+const cors = require("cors");
 const cookieParser = require("cookie-parser");
-const app = express();
-app.use(cookieParser());
+const connectDB = require("./DB/conn");
 
+const app = express();
+app.set("trust proxy", 1);
 app.use(cors({
   credentials: true,
-  origin: true}));  
-  
-app.set("trust proxy",1); 
-
-
+  origin: process.env.CLIENT_URL
+    ? new URL(process.env.CLIENT_URL).origin
+    : "http://localhost:3000",
+}));
+app.use(cookieParser());
 app.use(express.json());
-
-dotenv.config({path:"./.env"})
-
-// app.use((req, res, next) => {
-//   res.header('Access-Control-Allow-Credentials', true);
-//   next();
-// });
-const connectDB = require("./DB/conn")
-require("./model/userSchema")
-require("./model/hallSchema")
-require("./model/bookingSchema")
-
 app.use(require("./router/authRoutes"));
 app.use(require("./router/bookingRoutes"));
 app.use(require("./router/hallRoutes"));
 
-// app.use('/api/halls', hallRoutes);
-// app.use('/api/bookings', bookingRoutes);
-connectDB()
+if (require.main === module) {
+  connectDB()
+    .then(() => app.listen(process.env.PORT || 5000))
+    .catch(() => {
+      console.error("Cannot start Book It. Check DATABASE and MongoDB connectivity.");
+      process.exitCode = 1;
+    });
+}
 
-
-const PORT = process.env.PORT
-
-
-
-app.listen(PORT, () => {
-  // console.log("Server is running on port",PORT);
-});
+module.exports = app;

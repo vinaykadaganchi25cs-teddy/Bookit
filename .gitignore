@@ -16,3 +16,9 @@ client/.vercel/
 Thumbs.db
 *.log
 npm-debug.log*
+
+.env.*
+!.env.example
+coverage/
+test-results/
+playwright-report/
