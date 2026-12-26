@@ -45,7 +45,8 @@ test("shared browser portal submits a hall request and persists on reload", asyn
     channel: process.env.BROWSER_CHANNEL || undefined,
   });
   const page = await browser.newPage();
-  page.setDefaultTimeout(8000);
+  // Hosted Chromium can render the embedded 3D hall in software.
+  page.setDefaultTimeout(45000);
   await page.route("**/*", (r) =>
     r.request().url().startsWith(config.CLIENT_URL) ? r.continue() : r.abort(),
   );
@@ -60,6 +61,7 @@ test("shared browser portal submits a hall request and persists on reload", asyn
   await page.fill("#login-password", code);
   await page.locator("button[type=submit]").click();
   await page.waitForURL("**/halls");
+  await page.getByText("Bengaluru Halls in Interactive 3D", { exact: true }).waitFor();
   await page.goto(
     config.CLIENT_URL + "/bookingForm/hall-town-hall/Town?date=2030-02-01",
   );
