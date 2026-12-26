@@ -1,0 +1,25 @@
+name: Book It checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            client/package-lock.json
+            server/package-lock.json
+      - run: npm --prefix client ci
+      - run: npm --prefix server ci
+      - run: npm --prefix client exec -- playwright install --with-deps chromium
+      - run: npm run verify
+      - run: npm --prefix client audit --audit-level=high
+      - run: npm --prefix server audit --audit-level=high
