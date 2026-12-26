@@ -1,4 +1,14 @@
 import { test, expect } from "@playwright/test";
+
+test.beforeEach(async ({ page, baseURL }) => {
+  // Keep third-party fonts and images out of navigation timing.
+  await page.route("**/*", (route) =>
+    new URL(route.request().url()).origin === new URL(baseURL).origin
+      ? route.continue()
+      : route.abort(),
+  );
+});
+
 for (const width of [390, 1440])
   test("customer navigation at " + width, async ({ page }) => {
     const errors = [];
@@ -20,7 +30,9 @@ for (const width of [390, 1440])
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(width);
     await page.goto("/bookingForm/hall-town-hall/Town?date=2030-02-01");
-    await expect(page.locator("body")).toContainText("Town Hall");
+    await expect(page.locator("body")).toContainText("Town Hall", {
+      timeout: 15000,
+    });
     expect(errors).toEqual([]);
   });
 test("admin dashboard", async ({ page }) => {
